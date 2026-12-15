@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lama STK — Osvědčení</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="stk-overlay" class="hidden">
+        <div class="stk-card">
+            <div class="card-accent-bar"></div>
+
+            <div class="card-header">
+                <div class="header-left">
+                    <span class="badge">TECHNICKÁ KONTROLA</span>
+                    <h1>OSVĚDČENÍ O STK</h1>
+                </div>
+                <div class="header-right">
+                    <span class="serial-label">SÉRIOVÉ ČÍSLO</span>
+                    <span id="stk-serial" class="serial-value">STK-2026-0000A</span>
+                </div>
+            </div>
+
+            <div class="plate-banner">
+                <div class="plate-eu">LS</div>
+                <div id="stk-plate" class="plate-text">46ABC123</div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">NÁZEV VOZIDLA</span>
+                    <span id="stk-name" class="value">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">TYP VOZIDLA</span>
+                    <span id="stk-type" class="value">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">BARVA VOZIDLA</span>
+                    <span id="stk-color" class="value">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">DÍLNA / SERVIS</span>
+                    <span id="stk-workshop" class="value">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">VYSTAVENO DNE</span>
+                    <span id="stk-issued" class="value">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">PLATNOST DO</span>
+                    <span id="stk-expires" class="value highlight">—</span>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <span class="label">POZNÁMKA MECHANIKA</span>
+                <p id="stk-note">Bez poznámek.</p>
+            </div>
+
+            <div class="card-footer">
+                <div class="signature">
+                    <span class="label">VYSTAVIL MECHANIK</span>
+                    <span id="stk-mechanic" class="sig-name">—</span>
+                </div>
+                <div id="stk-stamp" class="stamp valid">PLATNÉ</div>
+            </div>
+
+            <div class="card-actions">
+                <button id="btn-share" class="btn btn-primary" type="button">Ukázat osobě poblíž</button>
+                <button id="btn-close" class="btn btn-secondary" type="button">Zavřít (ESC)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
