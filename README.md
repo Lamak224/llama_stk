@@ -9,7 +9,7 @@ Script přidává do hry celý koloběh STK: mechanik prohlédne vozidlo, vystav
 
 ## ✨ Funkce
 
-- 🔧 **Prohlídka u mechanika** — zahájení přes ox_target, 4 kontrolní body (motor, brzdy a kola, emise, skla a karoserie), reálná diagnostika vozidla a vyplnění protokolu
+- 🔧 **Prohlídka u mechanika** — zahájení přes ox_target, 4 kontrolní body (motor, brzdy a kola, emise, skla a karoserie), diagnostika vozidla (motor a karoserie) a vyplnění protokolu
 - 🏢 **Úřad STK** — NPC úředník, výměna protokolu za kartu, vystavení duplikátu, přehled vlastních vozidel a archív prohlídek
 - 🖥️ **E-Kiosek** — samoobslužná varianta úřadu s příplatkem
 - 🚔 **Policie** — lustrace SPZ, archív prohlídek a odebrání technické způsobilosti (STK)
@@ -91,7 +91,7 @@ ensure llama_stk
    - 💨 emise / výfuk
    - 🚗 skla a karoserie
 3. Po dokončení všech čtyř bodů se zpřístupní **„Vypsat protokol STK“**.
-4. Zobrazí se reálná diagnostika vozidla (motor, karoserie, rozbitá okna, fólie, turbo, neony) a formulář na protokol.
+4. Zobrazí se diagnostika vozidla (stav motoru a karoserie) a formulář na protokol. Název auta se doplní sám podle vozidla.
 5. Mechanikovi se do inventáře přidá **`stk_protocol`**, který předá zákazníkovi.
 
 Cena prohlídky se strhne zákazníkovi poblíž (nebo mechanikovi), mechanik dostane svůj podíl a zbytek jde na firemní účet.

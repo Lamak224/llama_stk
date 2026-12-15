@@ -2,7 +2,7 @@ local inspectedVehicles = {}
 
 local CHECK_POINTS = {
     { key = 'engine', label = 'Zkontrolovat motor (STK)', icon = 'fa-solid fa-wrench', bones = { 'bonnet', 'engine', 'chassis' }, anim = { dict = 'mini@repair', clip = 'fixing_a_ped' }, duration = 3500 },
-    { key = 'wheels', label = 'Zkontrolovat brzdy a kola (STK)', icon = 'fa-solid fa-circle-dot', bones = { 'wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr', 'wheel_f', 'wheel_r' }, anim = { dict = 'amb@world_human_vehicle_mechanic@male@base', clip = 'base' }, duration = 3000 },
+    { key = 'wheels', label = 'Zkontrolovat brzdy a kola (STK)', icon = 'fa-solid fa-circle-dot', bones = { 'wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr', 'wheel_f', 'wheel_r' }, anim = { dict = 'amb@medic@standing@kneel@base', clip = 'base' }, duration = 3000 },
     { key = 'exhaust', label = 'Změřit emise / výfuk (STK)', icon = 'fa-solid fa-smog', bones = { 'exhaust', 'boot', 'taillight_l' }, anim = { dict = 'amb@medic@standing@kneel@base', clip = 'base' }, duration = 3000 },
     { key = 'body', label = 'Zkontrolovat skla a karoserii (STK)', icon = 'fa-solid fa-car-burst', bones = { 'windscreen', 'door_dside_f', 'door_pside_f', 'handlebars' }, anim = { dict = 'amb@world_human_clipboard@male@idle_a', clip = 'idle_c' }, duration = 2500 }
 }
@@ -80,25 +80,31 @@ local function PerformCheckPoint(veh, pt)
     })
 end
 
+local function GetAutoName(veh)
+    local model = GetEntityModel(veh)
+    local raw = GetDisplayNameFromVehicleModel(model)
+    local label = GetLabelText(raw)
+    if label and label ~= '' and label ~= 'NULL' then
+        return label
+    end
+    if raw and raw ~= '' then
+        return raw
+    end
+    return 'Vozidlo'
+end
+
 local function OpenInspectionForm(veh)
     local diag = GetVehicleDiagnostics(veh)
-    local tintText = diag.window_tint >= 1 and ('Zatmavená (stupeň %d)'):format(diag.window_tint) or 'Čirá'
-
     lib.alertDialog({
         header = 'Výsledek diagnostiky vozidla',
-        content = ('**Motor:** %d%%  \n**Karoserie:** %d%%  \n**Rozbitá okna:** %d  \n**Fólie na sklech:** %s  \n**Turbo:** %s  \n**Neony:** %s  \n\n*Rozhodnutí o schválení je na tobě. Reálný stav vozidla se ukládá do záznamu.*'):format(
+        content = ('**Motor:** %d%%  \n**Karoserie:** %d%%  \n\n*Rozhodnutí o schválení je na tobě. Reálný stav vozidla se ukládá do záznamu.*'):format(
             diag.engine_pct,
-            diag.body_pct,
-            diag.broken_windows,
-            tintText,
-            diag.turbo and 'Ano' or 'Ne',
-            diag.neons and 'Ano' or 'Ne'
+            diag.body_pct
         ),
         centered = true
     })
 
     local input = lib.inputDialog('Vypsání protokolu STK', {
-        { type = 'input', label = 'Název auta (vyplň ručně)', placeholder = 'Např. Karin Sultan RS', required = true },
         { type = 'input', label = 'SPZ vozidla (vyplň ručně)', placeholder = 'Např. 46ABC123', required = true },
         { type = 'select', label = 'Typ vozidla', options = Config.VehicleTypes, required = true },
         { type = 'select', label = 'Barva vozidla', options = Config.VehicleColors, required = true },
@@ -122,13 +128,13 @@ local function OpenInspectionForm(veh)
     local customerId = closestPlayer and GetPlayerServerId(closestPlayer) or nil
 
     local res = lib.callback.await('lama_stk:submitInspection', false, {
-        vehicleName = input[1],
-        plate = input[2],
-        vehicleType = input[3],
-        vehicleColor = input[4],
-        result = input[5],
-        validityDays = input[6],
-        note = input[7] or '',
+        vehicleName = GetAutoName(veh),
+        plate = input[1],
+        vehicleType = input[2],
+        vehicleColor = input[3],
+        result = input[4],
+        validityDays = input[5],
+        note = input[6] or '',
         realPlate = GetVehicleNumberPlateText(veh),
         netId = NetworkGetEntityIsNetworked(veh) and NetworkGetNetworkIdFromEntity(veh) or 0,
         customerId = customerId,

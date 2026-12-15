@@ -5,7 +5,7 @@ lua54 'yes'
 
 author 'Lama224'
 description 'Kompletní RP systém technických kontrol (STK) pro ESX + ox_lib + ox_target + ox_inventory'
-version '1.0.0'
+version '1.1.0'
 
 dependencies {
     'es_extended',
