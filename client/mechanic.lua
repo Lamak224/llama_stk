@@ -143,7 +143,35 @@ local function OpenInspectionForm(veh)
     end
 end
 
+local function IsInspectionStarted(veh)
+    return inspectedVehicles[veh] ~= nil and inspectedVehicles[veh].started == true
+end
+
 CreateThread(function()
+    -- 1. Zahájení prohlídky: teprve po tomto kroku se ukážou kontrolní body
+    exports.ox_target:addGlobalVehicle({
+        {
+            name = 'lama_stk_start_inspection',
+            icon = 'fa-solid fa-clipboard-check',
+            label = 'Zahájit STK prohlídku',
+            distance = 3.0,
+            canInteract = function(entity)
+                if not LamaSTK.HasJob(Config.MechanicJobs) then return false end
+                if IsPedInAnyVehicle(cache.ped, false) then return false end
+                return not IsInspectionStarted(entity)
+            end,
+            onSelect = function(data)
+                inspectedVehicles[data.entity] = { started = true }
+                lib.notify({
+                    title = 'Prohlídka STK',
+                    description = ('Prohlídka zahájena. Projdi všechny kontrolní body (%d).'):format(#CHECK_POINTS),
+                    type = 'inform'
+                })
+            end
+        }
+    })
+
+    -- 2. Kontrolní body: viditelné jen po zahájení prohlídky
     for _, pt in ipairs(CHECK_POINTS) do
         exports.ox_target:addGlobalVehicle({
             {
@@ -155,6 +183,7 @@ CreateThread(function()
                 canInteract = function(entity)
                     if not LamaSTK.HasJob(Config.MechanicJobs) then return false end
                     if IsPedInAnyVehicle(cache.ped, false) then return false end
+                    if not IsInspectionStarted(entity) then return false end
                     return not (inspectedVehicles[entity] and inspectedVehicles[entity][pt.key])
                 end,
                 onSelect = function(data)
@@ -164,6 +193,7 @@ CreateThread(function()
         })
     end
 
+    -- 3. Vypsání protokolu: až po dokončení všech kontrol
     exports.ox_target:addGlobalVehicle({
         {
             name = 'lama_stk_issue_protocol',
@@ -173,6 +203,7 @@ CreateThread(function()
             canInteract = function(entity)
                 if not LamaSTK.HasJob(Config.MechanicJobs) then return false end
                 if IsPedInAnyVehicle(cache.ped, false) then return false end
+                if not IsInspectionStarted(entity) then return false end
                 return CountCompletedChecks(entity) >= #CHECK_POINTS
             end,
             onSelect = function(data)
